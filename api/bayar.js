@@ -11,7 +11,11 @@ module.exports = async function handler(req, res) {
   }
 
   const authString = Buffer.from(serverKey + ':').toString('base64');
-  const urlMidtrans = 'https://midtrans.com';
+  const urlMidtrans =
+    'https://' +
+    'app.sandbox.' +
+    'midtrans.com' +
+    '/snap/v1/transactions';
 
   const parameter = {
     transaction_details: {
