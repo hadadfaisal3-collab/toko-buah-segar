@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buah Kita - Toko Buah Segar Pilihan</title>
+  <!-- Skrip Midtrans Snap Mode Uji Coba -->
+  <script src="https://midtrans.com" data-client-key="SB-Mid-server-LI4pQ0jce0TOEB6Vc9MNNs7z"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+    body { background-color: #f4f7f5; color: #333; padding-bottom: 50px; }
+    header { background-color: #2e7d32; color: white; text-align: center; padding: 30px 20px; }
+    .container { max-width: 1000px; margin: 25px auto; padding: 0 15px; }
+    .judul-bagian { font-size: 20px; margin-bottom: 15px; color: #1b5e20; border-left: 5px solid #2e7d32; padding-left: 10px; }
+    .grid-produk { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; margin-bottom: 35px; }
+    .kartu-produk { background: white; border-radius: 10px; padding: 20px; box-shadow: 0 3px 8px rgba(0,0,0,0.08); display: flex; flex-direction: column; justify-content: space-between; }
+    .ikon-buah { font-size: 50px; text-align: center; margin-bottom: 10px; }
+    .harga { color: #e65100; font-weight: bold; font-size: 17px; margin: 8px 0; }
+    .deskripsi { font-size: 13px; color: #666; margin-bottom: 15px; }
+    .tombol-tambah { background-color: #2e7d32; color: white; border: none; padding: 10px; border-radius: 6px; cursor: pointer; font-weight: bold; width: 100%; }
+    .kotak-checkout { background: white; border-radius: 10px; padding: 25px; box-shadow: 0 3px 8px rgba(0,0,0,0.08); }
+    .item-keranjang { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px dashed #eee; }
+    .tombol-hapus { background: #d32f2f; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-size: 12px; }
+    .total-bayar { font-size: 19px; font-weight: bold; color: #1b5e20; margin: 15px 0; text-align: right; }
+    .grup-input { margin-bottom: 15px; }
+    .grup-input label { display: block; font-weight: bold; margin-bottom: 5px; font-size: 14px; }
+    .grup-input input, .grup-input textarea { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; font-size: 14px; }
+    .tombol-bayar { background-color: #0277bd; color: white; border: none; padding: 14px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 16px; width: 100%; }
+    .tombol-bayar:hover { background-color: #01579b; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Buah Kita</h1>
+    <p>Buah Segar Pilihan Langsung dari Kebun - Bayar Instan Kredivo & ShopeePay</p>
+  </header>
+
+  <div class="container">
+    <h2 class="judul-bagian">Katalog Buah Segar</h2>
+    <div class="grid-produk">
+      <div class="kartu-produk">
+        <div>
+          <div class="ikon-buah">🐉</div>
+          <h3>Buah Naga Merah Segar</h3>
+          <div class="harga">Rp25.000 / kg</div>
+          <p class="deskripsi">Daging merah cerah, tekstur lembut, dan manis alami kaya nutrisi.</p>
+        </div>
+        <button class="tombol-tambah" onclick="tambahKeranjang('Buah Naga Merah Segar', 25000)">+ Tambah 1 Kg</button>
+      </div>
+
+      <div class="kartu-produk">
+        <div>
+          <div class="ikon-buah">🍊</div>
+          <h3>Buah Jeruk Manis Pilihan</h3>
+          <div class="harga">Rp22.000 / kg</div>
+          <p class="deskripsi">Bulir penuh air dengan perpaduan rasa manis dan segar alami.</p>
+        </div>
+        <button class="tombol-tambah" onclick="tambahKeranjang('Buah Jeruk Manis Pilihan', 22000)">+ Tambah 1 Kg</button>
+      </div>
+
+      <div class="kartu-produk">
+        <div>
+          <div class="ikon-buah">🍈</div>
+          <h3>Melon Madu Super Renyah</h3>
+          <div class="harga">Rp28.000 / kg</div>
+          <p class="deskripsi">Daging buah tebal, aroma harum khas, dan rasa manis seperti madu.</p>
+        </div>
+        <button class="tombol-tambah" onclick="tambahKeranjang('Melon Madu Super Renyah', 28000)">+ Tambah 1 Kg</button>
+      </div>
+    </div>
+
+    <h2 class="judul-bagian">Checkout & Pembayaran Langsung</h2>
+    <div class="kotak-checkout">
+      <div id="daftarKeranjang">
+        <p style="color: #777;">Keranjang masih kosong. Silakan pilih buah di atas.</p>
+      </div>
+      <div id="totalBayar" class="total-bayar">Total Belanja: Rp0</div>
+
+      <div class="grup-input">
+        <label>Nama Lengkap Pembeli</label>
+        <input type="text" id="namaPembeli" placeholder="Masukkan nama lengkap">
+      </div>
+
+      <div class="grup-input">
+        <label>Nomor WhatsApp Aktif</label>
+        <input type="text" id="teleponPembeli" placeholder="Contoh: 08123456789">
+      </div>
+
+      <div class="grup-input">
+        <label>Alamat Lengkap Pengiriman</label>
+        <textarea id="alamatPembeli" rows="3" placeholder="Masukkan alamat lengkap beserta patokan"></textarea>
+      </div>
+
+      <button class="tombol-bayar" id="tombolBayar" onclick="prosesBayarOtomatis()">Bayar Sekarang via Kredivo / ShopeePay / QRIS</button>
+    </div>
+  </div>
+
+  <script>
+    let keranjang = [];
+    let totalHarga = 0;
+
+    function tambahKeranjang(nama, harga) {
+      const indeksAda = keranjang.findIndex(item => item.nama === nama);
+      if (indeksAda > -1) {
+        keranjang[indeksAda].jumlah += 1;
+      } else {
+        keranjang.push({ nama: nama, harga: harga, jumlah: 1 });
+      }
+      perbaruiTampilanKeranjang();
+    }
+
+    function hapusItem(indeks) {
+      keranjang.splice(indeks, 1);
+      perbaruiTampilanKeranjang();
+    }
+
+    function perbaruiTampilanKeranjang() {
+      const wadah = document.getElementById("daftarKeranjang");
+      const elemenTotal = document.getElementById("totalBayar");
+
+      if (keranjang.length === 0) {
+        wadah.innerHTML = '<p style="color: #777;">Keranjang masih kosong. Silakan pilih buah di atas.</p>';
+        elemenTotal.innerText = "Total Belanja: Rp0";
+        totalHarga = 0;
+        return;
+      }
+
+      let html = "";
+      totalHarga = 0;
+
+      keranjang.forEach((item, indeks) => {
+        const subtotal = item.harga * item.jumlah;
+        totalHarga += subtotal;
+        html += `
+          <div class="item-keranjang">
+            <div><strong>${item.nama}</strong> (${item.jumlah} kg) - Rp${subtotal.toLocaleString('id-ID')}</div>
+            <button class="tombol-hapus" onclick="hapusItem(${indeks})">Hapus</button>
+          </div>
+        `;
+      });
+
+      wadah.innerHTML = html;
+      elemenTotal.innerText = "Total Belanja: Rp" + totalHarga.toLocaleString('id-ID');
+    }
+
+    async function prosesBayarOtomatis() {
+      if (keranjang.length === 0) {
+        alert("Pilih buah terlebih dahulu sebelum membayar.");
+        return;
+      }
+
+      const nama = document.getElementById("namaPembeli").value.trim();
+      const telepon = document.getElementById("teleponPembeli").value.trim();
+      const alamat = document.getElementById("alamatPembeli").value.trim();
+
+      if (!nama || !telepon || !alamat) {
+        alert("Lengkapi nama, nomor WhatsApp, dan alamat terlebih dahulu.");
+        return;
+      }
+
+      const tombol = document.getElementById("tombolBayar");
+      tombol.innerText = "Menyiapkan layar pembayaran...";
+      tombol.disabled = true;
+
+      try {
+        const respon = await fetch('/api/bayar', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            nama: nama,
+            telepon: telepon,
+            total: totalHarga
+          })
+        });
+
+        const hasil = await respon.json();
+
+        if (hasil.token) {
+          window.snap.pay(hasil.token, {
+            onSuccess: function(result) {
+              alert("Pembayaran berhasil diterima! Pesanan buahmu segera diproses.");
+              keranjang = [];
+              perbaruiTampilanKeranjang();
+            },
+            onPending: function(result) {
+              alert("Menunggu penyelesaian pembayaran di aplikasi Kredivo atau ShopeePay milikmu.");
+            },
+            onError: function(result) {
+              alert("Pembayaran gagal diproses, silakan coba lagi.");
+            }
+          });
+        } else {
+          alert("Gagal menyambungkan ke sistem pembayaran.");
+        }
+      } catch (err) {
+        alert("Terjadi gangguan jaringan saat memproses pembayaran.");
+      } finally {
+        tombol.innerText = "Bayar Sekarang via Kredivo / ShopeePay / QRIS";
+        tombol.disabled = false;
+      }
+    }
+  </script>
+
+</body>
+</html>
