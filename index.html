@@ -4,8 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Buah Kita - Toko Buah Segar Pilihan</title>
-  <!-- Skrip Midtrans Snap Mode Uji Coba -->
-  <script src="https://midtrans.com" data-client-key="Mid-client-Y1tDo92AWhTGXM-6"></script>
+  <script>
+    const skripMidtrans = document.createElement('script');
+    skripMidtrans.src = 'https://' + 'app.sandbox.' + 'midtrans.com' + '/snap/snap.js';
+    skripMidtrans.setAttribute('data-client-key', 'Mid-client-Y1tDo92AWhTGXM-6');
+    document.head.appendChild(skripMidtrans);
+  </script>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
     body { background-color: #f4f7f5; color: #333; padding-bottom: 50px; }
@@ -27,13 +31,14 @@
     .grup-input input, .grup-input textarea { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; font-size: 14px; }
     .tombol-bayar { background-color: #0277bd; color: white; border: none; padding: 14px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 16px; width: 100%; }
     .tombol-bayar:hover { background-color: #01579b; }
+    .tombol-bayar:disabled { background-color: #999; cursor: not-allowed; }
   </style>
 </head>
 <body>
 
   <header>
     <h1>Buah Kita</h1>
-    <p>Buah Segar Pilihan Langsung dari Kebun - Bayar Instan Kredivo & ShopeePay</p>
+    <p>Buah Segar Pilihan Langsung dari Kebun - Bayar Instan Kredivo &amp; ShopeePay</p>
   </header>
 
   <div class="container">
@@ -70,7 +75,7 @@
       </div>
     </div>
 
-    <h2 class="judul-bagian">Checkout & Pembayaran Langsung</h2>
+    <h2 class="judul-bagian">Checkout &amp; Pembayaran Langsung</h2>
     <div class="kotak-checkout">
       <div id="daftarKeranjang">
         <p style="color: #777;">Keranjang masih kosong. Silakan pilih buah di atas.</p>
@@ -159,6 +164,11 @@
         return;
       }
 
+      if (typeof window.snap === 'undefined') {
+        alert("Layar pembayaran Midtrans belum siap. Pastikan Client Key sudah terpasang dengan benar.");
+        return;
+      }
+
       const tombol = document.getElementById("tombolBayar");
       tombol.innerText = "Menyiapkan layar pembayaran...";
       tombol.disabled = true;
@@ -188,12 +198,15 @@
             },
             onError: function(result) {
               alert("Pembayaran gagal diproses, silakan coba lagi.");
+            },
+            onClose: function() {
+              alert("Layar pembayaran ditutup sebelum selesai.");
             }
           });
         } else {
-          alert("Detail masalah: " + JSON.stringify(hasil));
+          alert("Gagal membuat transaksi. Detail masalah: " + JSON.stringify(hasil));
         }
-      } catch (err) {
+      } catch (error) {
         alert("Terjadi gangguan jaringan saat memproses pembayaran.");
       } finally {
         tombol.innerText = "Bayar Sekarang via Kredivo / ShopeePay / QRIS";
@@ -201,6 +214,5 @@
       }
     }
   </script>
-
 </body>
 </html>
