@@ -55,7 +55,15 @@
           <div class="harga">Rp25.000 / kg</div>
           <p class="deskripsi">Daging merah cerah, tekstur lembut, dan manis alami kaya nutrisi.</p>
         </div>
-        <button class="tombol-tambah" onclick="tambahKeranjang('Buah Naga Merah Segar', 25000)">+ Tambah 1 Kg</button>
+                <div style="text-align: center;">
+          <div class="kotak-qty">
+            <button class="tombol-qty" onclick="ubahAngka('qty-naga', -1)">−</button>
+            <div class="angka-qty" id="qty-naga">1</div>
+            <button class="tombol-qty" onclick="ubahAngka('qty-naga', 1)">+</button>
+          </div>
+        </div>
+        <button class="tombol-tambah" onclick="tambahDenganJumlah('Buah Naga Merah Segar', 25000, 'qty-naga')">Tambah ke keranjang</button>
+
       </div>
 
       <div class="kartu-produk">
