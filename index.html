@@ -73,7 +73,14 @@
           <div class="harga">Rp22.000 / kg</div>
           <p class="deskripsi">Bulir penuh air dengan perpaduan rasa manis dan segar alami.</p>
         </div>
-        <button class="tombol-tambah" onclick="tambahKeranjang('Buah Jeruk Manis Pilihan', 22000)">+ Tambah 1 Kg</button>
+                <div style="text-align: center;">
+          <div class="kotak-qty">
+            <button class="tombol-qty" onclick="ubahAngka('qty-jeruk', -1)">−</button>
+            <div class="angka-qty" id="qty-jeruk">1</div>
+            <button class="tombol-qty" onclick="ubahAngka('qty-jeruk', 1)">+</button>
+          </div>
+        </div>
+        <button class="tombol-tambah" onclick="tambahDenganJumlah('Buah Jeruk Manis Pilihan', 22000, 'qty-jeruk')">Tambah ke keranjang</button>
       </div>
 
       <div class="kartu-produk">
@@ -83,7 +90,14 @@
           <div class="harga">Rp28.000 / kg</div>
           <p class="deskripsi">Daging buah tebal, aroma harum khas, dan rasa manis seperti madu.</p>
         </div>
-        <button class="tombol-tambah" onclick="tambahKeranjang('Melon Madu Super Renyah', 28000)">+ Tambah 1 Kg</button>
+                <div style="text-align: center;">
+          <div class="kotak-qty">
+            <button class="tombol-qty" onclick="ubahAngka('qty-melon', -1)">−</button>
+            <div class="angka-qty" id="qty-melon">1</div>
+            <button class="tombol-qty" onclick="ubahAngka('qty-melon', 1)">+</button>
+          </div>
+        </div>
+        <button class="tombol-tambah" onclick="tambahDenganJumlah('Melon Madu Super Renyah', 28000, 'qty-melon')">Tambah ke keranjang</button>
       </div>
     </div>
 
