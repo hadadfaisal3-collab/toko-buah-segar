@@ -156,6 +156,7 @@
     </div>
   </div>
 
+      <div class="container">
     <h2 class="judul-bagian">Checkout &amp; Pembayaran Langsung</h2>
     <div class="kotak-checkout">
       <div id="daftarKeranjang">
@@ -186,7 +187,7 @@
     let keranjang = [];
     let totalHarga = 0;
 
-        function ubahAngka(idElemen, perubahan) {
+    function ubahAngka(idElemen, perubahan) {
       const el = document.getElementById(idElemen);
       let nilai = parseInt(el.innerText) + perubahan;
       if (nilai < 1) nilai = 1;
@@ -194,7 +195,8 @@
     }
 
     function tambahDenganJumlah(nama, harga, idElemen) {
-      const jumlahDipilih = parseInt(document.getElementById(idElemen).innerText);
+      const elemenQty = document.getElementById(idElemen);
+      const jumlahDipilih = parseInt(elemenQty.innerText);
       const indeksAda = keranjang.findIndex(item => item.nama === nama);
       if (indeksAda > -1) {
         keranjang[indeksAda].jumlah += jumlahDipilih;
@@ -202,6 +204,7 @@
         keranjang.push({ nama: nama, harga: harga, jumlah: jumlahDipilih });
       }
       perbaruiTampilanKeranjang();
+      elemenQty.innerText = 1;
     }
 
     function tambahKeranjang(nama, harga) {
@@ -308,7 +311,7 @@
       } catch (error) {
         alert("Terjadi gangguan jaringan saat memproses pembayaran.");
       } finally {
-        tombol.innerText = "Bayar Sekarang via Kredivo / ShopeePay / QRIS";
+        tombol.innerText = "Checkout";
         tombol.disabled = false;
       }
     }
