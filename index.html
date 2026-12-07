@@ -117,6 +117,25 @@
     let keranjang = [];
     let totalHarga = 0;
 
+        function ubahAngka(idElemen, perubahan) {
+      const el = document.getElementById(idElemen);
+      let nilai = parseInt(el.innerText) + perubahan;
+      if (nilai < 1) nilai = 1;
+      el.innerText = nilai;
+    }
+
+    function tambahDenganJumlah(nama, harga, idElemen) {
+      const jumlahDipilih = parseInt(document.getElementById(idElemen).innerText);
+      const indeksAda = keranjang.findIndex(item => item.nama === nama);
+      if (indeksAda > -1) {
+        keranjang[indeksAda].jumlah += jumlahDipilih;
+      } else {
+        keranjang.push({ nama: nama, harga: harga, jumlah: jumlahDipilih });
+      }
+      document.getElementById(idElemen).innerText = 1;
+      perbaruiTampilanKeranjang();
+    }
+
     function tambahKeranjang(nama, harga) {
       const indeksAda = keranjang.findIndex(item => item.nama === nama);
       if (indeksAda > -1) {
