@@ -37,6 +37,17 @@
     .tombol-bayar { background-color: #0277bd; color: white; border: none; padding: 14px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 16px; width: 100%; touch-action: manipulation; }
     .tombol-bayar:hover { background-color: #01579b; }
     .tombol-bayar:disabled { background-color: #999; cursor: not-allowed; }
+    .kartu-produk img, .kartu-produk h3 { cursor: pointer; }
+    .modal-latar { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 9999; justify-content: center; align-items: center; padding: 15px; }
+    .modal-kotak { background: white; border-radius: 12px; max-width: 440px; width: 100%; padding: 20px; position: relative; max-height: 90vh; overflow-y: auto; box-shadow: 0 5px 20px rgba(0,0,0,0.25); }
+    .modal-tutup { position: absolute; top: 12px; right: 15px; background: #eee; border: none; width: 32px; height: 32px; border-radius: 50%; font-size: 18px; font-weight: bold; cursor: pointer; }
+    .modal-foto { width: 100%; height: 220px; object-fit: cover; border-radius: 8px; margin-bottom: 12px; }
+    .modal-judul { font-size: 20px; color: #1b5e20; margin-bottom: 4px; }
+    .modal-harga { font-size: 18px; color: #e65100; font-weight: bold; margin-bottom: 10px; }
+    .modal-deskripsi { font-size: 14px; color: #555; line-height: 1.5; margin-bottom: 15px; }
+    .label-pilihan { display: block; font-weight: bold; font-size: 13px; margin-bottom: 6px; color: #333; letter-spacing: 0.5px; }
+    .dropdown-pilihan { width: 100%; padding: 12px; border: 1px solid #888; border-radius: 6px; font-size: 16px; font-weight: bold; background: white; margin-bottom: 15px; cursor: pointer; }
+    .kotak-subtotal-modal { background: #f4f7f5; padding: 10px 12px; border-radius: 6px; font-weight: bold; color: #1b5e20; margin-bottom: 15px; display: flex; justify-content: space-between; }
   </style>
 </head>
 <body>
@@ -321,9 +332,121 @@
     </div>
   </div>
 
+    <div id="modalDetailProduk" class="modal-latar" onclick="tutupModalJikaLuar(event)">
+    <div class="modal-kotak">
+      <button class="modal-tutup" onclick="tutupModal()">×</button>
+      <img id="modalFoto" class="modal-foto" src="" alt="Foto Buah">
+      <h3 id="modalNama" class="modal-judul">Nama Buah</h3>
+      <div id="modalHargaSatuan" class="modal-harga">Rp0 / kg</div>
+      <p id="modalDeskripsi" class="modal-deskripsi">Deskripsi buah.</p>
+
+      <label class="label-pilihan">PILIHAN PRODUK ▼</label>
+      <select id="pilihPaketKg" class="dropdown-pilihan" onchange="ubahPilihanPaket()">
+        <option value="satuan">Beli Satuan (1 - 9 KG)</option>
+        <option value="10">10 KG (Paket Grosir)</option>
+        <option value="15">15 KG (Paket Grosir)</option>
+        <option value="20">20 KG (Paket Grosir)</option>
+        <option value="25">25 KG (Paket Grosir)</option>
+        <option value="30">30 KG (Paket Grosir)</option>
+        <option value="35">35 KG (Paket Grosir)</option>
+        <option value="40">40 KG (Paket Grosir)</option>
+      </select>
+
+      <div id="areaQtySatuan" style="text-align: center; margin-bottom: 12px;">
+        <div class="kotak-qty">
+          <button class="tombol-qty" onclick="ubahQtyModal(-1)">−</button>
+          <div class="angka-qty" id="qtyModal">1</div>
+          <button class="tombol-qty" onclick="ubahQtyModal(1)">+</button>
+        </div>
+      </div>
+
+      <div class="kotak-subtotal-modal">
+        <span>Total Pilihan Ini:</span>
+        <span id="subtotalModal">Rp0</span>
+      </div>
+
+      <button class="tombol-tambah" style="padding: 13px; font-size: 16px;" onclick="masukkanDariModal()">Tambah ke Keranjang</button>
+    </div>
+  </div>
+
   <script>
     let keranjang = [];
     let totalHarga = 0;
+    let produkAktif = { nama: "", harga: 0 };
+
+    document.addEventListener("DOMContentLoaded", function() {
+      const semuaKartu = document.querySelectorAll(".kartu-produk");
+      semuaKartu.forEach(kartu => {
+        const img = kartu.querySelector("img");
+        const judul = kartu.querySelector("h3");
+        const hargaTeks = kartu.querySelector(".harga").innerText;
+        const deskripsi = kartu.querySelector(".deskripsi").innerText;
+        const hargaAngka = parseInt(hargaTeks.replace(/[^0-9]/g, ""));
+
+        const bukaDetail = () => {
+          bukaModalProduk(judul.innerText, hargaAngka, img.src, deskripsi);
+        };
+
+        if (img) img.addEventListener("click", bukaDetail);
+        if (judul) judul.addEventListener("click", bukaDetail);
+      });
+    });
+
+    function bukaModalProduk(nama, harga, foto, deskripsi) {
+      produkAktif = { nama: nama, harga: harga };
+      document.getElementById("modalFoto").src = foto;
+      document.getElementById("modalNama").innerText = nama;
+      document.getElementById("modalHargaSatuan").innerText = "Rp" + harga.toLocaleString("id-ID") + " / kg";
+      document.getElementById("modalDeskripsi").innerText = deskripsi;
+      document.getElementById("pilihPaketKg").value = "satuan";
+      document.getElementById("qtyModal").innerText = 1;
+      document.getElementById("areaQtySatuan").style.display = "block";
+      hitungSubtotalModal();
+      document.getElementById("modalDetailProduk").style.display = "flex";
+    }
+
+    function tutupModal() {
+      document.getElementById("modalDetailProduk").style.display = "none";
+    }
+
+    function tutupModalJikaLuar(event) {
+      if (event.target.id === "modalDetailProduk") tutupModal();
+    }
+
+    function ubahPilihanPaket() {
+      const pilihan = document.getElementById("pilihPaketKg").value;
+      const areaSatuan = document.getElementById("areaQtySatuan");
+      areaSatuan.style.display = (pilihan === "satuan") ? "block" : "none";
+      hitungSubtotalModal();
+    }
+
+    function ubahQtyModal(perubahan) {
+      const el = document.getElementById("qtyModal");
+      let nilai = parseInt(el.innerText) + perubahan;
+      if (nilai < 1) nilai = 1;
+      el.innerText = nilai;
+      hitungSubtotalModal();
+    }
+
+    function hitungSubtotalModal() {
+      const pilihan = document.getElementById("pilihPaketKg").value;
+      const jumlahKg = (pilihan === "satuan") ? parseInt(document.getElementById("qtyModal").innerText) : parseInt(pilihan);
+      const subtotal = produkAktif.harga * jumlahKg;
+      document.getElementById("subtotalModal").innerText = jumlahKg + " kg = Rp" + subtotal.toLocaleString("id-ID");
+    }
+
+    function masukkanDariModal() {
+      const pilihan = document.getElementById("pilihPaketKg").value;
+      const jumlahKg = (pilihan === "satuan") ? parseInt(document.getElementById("qtyModal").innerText) : parseInt(pilihan);
+      const indeksAda = keranjang.findIndex(item => item.nama === produkAktif.nama);
+      if (indeksAda > -1) {
+        keranjang[indeksAda].jumlah += jumlahKg;
+      } else {
+        keranjang.push({ nama: produkAktif.nama, harga: produkAktif.harga, jumlah: jumlahKg });
+      }
+      perbaruiTampilanKeranjang();
+      tutupModal();
+    }
 
     function ubahAngka(idElemen, perubahan) {
       const el = document.getElementById(idElemen);
@@ -343,16 +466,6 @@
       }
       perbaruiTampilanKeranjang();
       elemenQty.innerText = 1;
-    }
-
-    function tambahKeranjang(nama, harga) {
-      const indeksAda = keranjang.findIndex(item => item.nama === nama);
-      if (indeksAda > -1) {
-        keranjang[indeksAda].jumlah += 1;
-      } else {
-        keranjang.push({ nama: nama, harga: harga, jumlah: 1 });
-      }
-      perbaruiTampilanKeranjang();
     }
 
     function hapusItem(indeks) {
@@ -410,7 +523,7 @@
       }
 
       const tombol = document.getElementById("tombolBayar");
-      tombol.innerText = "Menyiapkan pembayaran...";
+      tombol.innerText = "Menyiapkan layar pembayaran...";
       tombol.disabled = true;
 
       try {
@@ -434,7 +547,7 @@
               perbaruiTampilanKeranjang();
             },
             onPending: function(result) {
-              alert("Menunggu penyelesaian pembayaran di aplikasi");
+              alert("Menunggu penyelesaian pembayaran milikmu.");
             },
             onError: function(result) {
               alert("Pembayaran gagal diproses, silakan coba lagi.");
